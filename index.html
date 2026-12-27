@@ -562,4 +562,10 @@ searchMsg.textContent = found
 : 'Nada no guia para “' + input.value.trim() + '” ainda. Tente “Moses”, “carro”, “capítulo 3” ou “OVNI”.';
 });
 })();
+</script><script>
+(async()=>{const files=[...new Set([...document.querySelectorAll('img[src^="assets/"]')].map(i=>i.getAttribute('src')).concat([...document.querySelectorAll('[style*="assets/"]')].flatMap(e=>[...e.getAttribute('style').matchAll(/assets\/img\d+\.jpg/g)].map(m=>m[0]))))];
+const map={};await Promise.all(files.map(async f=>{try{const t=await (await fetch(f)).text();map[f]='data:image/jpeg;base64,'+t.trim();}catch(e){}}));
+document.querySelectorAll('img[src^="assets/"]').forEach(i=>{const d=map[i.getAttribute('src')];if(d)i.src=d;});
+document.querySelectorAll('[style*="assets/"]').forEach(e=>{let s=e.getAttribute('style');for(const f in map)s=s.split('url('+f+')').join('url('+map[f]+')');e.setAttribute('style',s);});
+})();
 </script></body></html>
