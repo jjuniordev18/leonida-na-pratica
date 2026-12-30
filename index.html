@@ -380,11 +380,14 @@ var cars = [
 {t:'Truffade Thrax', d:'O mais raro do jogo: termine a Wish List do Randy e espere a ligação. Esse não se vende.', img:'assets/img9.jpg'}
 ];
 var now = new Date();
-var start = new Date(now.getFullYear(), 0, 0);
-var dayOfYear = Math.floor((now - start) / 86400000);
-var week = Math.floor(dayOfYear / 7);
-var s = secrets[dayOfYear % secrets.length];
-var c = cars[week % cars.length];
+/* Dias corridos desde 31/12/2025 (data fixa): a rotação não zera na virada do ano.
+   Em 30/12/2026 são 364 dias = Skunk Ape (364 % 9) e Infernus (semana 52 % 8), igual ao exibido antes. */
+var epoch = Date.UTC(2025, 11, 31);
+var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+var days = Math.floor((today - epoch) / 86400000);
+var week = Math.floor(days / 7);
+var s = secrets[((days % secrets.length) + secrets.length) % secrets.length];
+var c = cars[((week % cars.length) + cars.length) % cars.length];
 document.getElementById('dailySecretTitle').textContent = s.t;
 document.getElementById('dailySecretDesc').textContent = s.d;
 var sImg = document.getElementById('dailySecretImg');
